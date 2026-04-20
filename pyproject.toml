@@ -1,0 +1,16 @@
+[tool]
+name = "mandarin-traditional-chatbot"
+version = "0.1.0"
+description = "A chatbot that assists foreigners in learning Mandarin - Traditional Chinese."
+authors = ["Your Name <your.email@example.com>"]
+license = "MIT"
+
+[tool.poetry.dependencies]
+python = "^3.8"
+flask = "^2.0"
+requests = "^2.25"
+pytest = "^6.2"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

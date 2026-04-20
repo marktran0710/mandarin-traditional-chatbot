@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chatbot Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="/dashboard-static/dashboard.css" />
+</head>
+
+<body>
+    <div class="page-bg"></div>
+    <main class="container">
+        <header class="hero">
+            <div>
+                <p class="tag">Mandarin Tutor Ops</p>
+                <h1>Admin Usage and Conversation Intelligence</h1>
+                <p class="subtle">
+                    Track chatbot interactions, app engagement time, and user activity signals in one place.
+                </p>
+            </div>
+            <div class="filters">
+                <label for="daysFilter">Time Window</label>
+                <select id="daysFilter" aria-label="Select dashboard time window">
+                    <option value="7">Last 7 days</option>
+                    <option value="14" selected>Last 14 days</option>
+                    <option value="30">Last 30 days</option>
+                </select>
+            </div>
+        </header>
+
+        <section class="cards" id="summaryCards">
+            <article class="card">
+                <h2>Total Learners</h2>
+                <p id="totalUsers">-</p>
+            </article>
+            <article class="card">
+                <h2>Active Learners</h2>
+                <p id="activeUsers">-</p>
+            </article>
+            <article class="card">
+                <h2>Daily Usage Minutes</h2>
+                <p id="avgDailyMinutes">-</p>
+            </article>
+            <article class="card accent">
+                <h2>Total Chat Messages</h2>
+                <p id="totalMessages">-</p>
+            </article>
+        </section>
+
+        <section class="panel-grid">
+            <article class="panel wide">
+                <div class="panel-header">
+                    <h3>App Usage Trend (Minutes)</h3>
+                </div>
+                <canvas id="usageTrendChart" aria-label="App usage trend chart"></canvas>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <h3>Message Split</h3>
+                </div>
+                <canvas id="messageSplitChart" aria-label="Message split chart"></canvas>
+            </article>
+
+            <article class="panel">
+                <div class="panel-header">
+                    <h3>Top Users by Time</h3>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Level</th>
+                                <th>Minutes</th>
+                                <th>Messages</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody"></tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel wide">
+                <div class="panel-header spread">
+                    <h3>Conversation Inspector</h3>
+                    <div>
+                        <label class="inline" for="conversationUser">User</label>
+                        <select id="conversationUser" aria-label="Select user conversation"></select>
+                    </div>
+                </div>
+                <div class="chat-window" id="chatWindow"></div>
+            </article>
+        </section>
+    </main>
+
+    <script src="/dashboard-static/dashboard.js"></script>
+</body>
+
+</html>
